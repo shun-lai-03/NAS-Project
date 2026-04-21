@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_out_budget_wizard" model="ir.ui.view">
+    <field name="name">out.budget.wizard.form</field>
+    <field name="model">approval.outbudget.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Budget Warning">
+            <group>
+                <label string="This request is not included in the budget. Send to CEO approval?"/>
+            </group>
+            <footer>
+                <button string="Send to CEO" type="object" name="action_send_ceo" class="btn-primary"/>
+                <button string="Cancel" special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+</odoo>

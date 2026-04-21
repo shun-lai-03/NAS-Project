@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="approval_purchase_product_line_view_tree_inherit_customize" model="ir.ui.view">
+        <field name="name">approval.purchase.product.line.view.list.inherit</field>
+        <field name="model">approval.product.line</field>
+        <field name="inherit_id" ref="approvals.approval_product_line_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_uom_id" position="after">
+                <field name="is_pre_budget" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_approval_request_form_inherit_custom" model="ir.ui.view">
+        <field name="name">approval.request.form.custom</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+
+<!--            <xpath expr="//div[@name='button_box']" position="inside">-->
+<!--                <button name="action_view_purchase"-->
+<!--                        type="object"-->
+<!--                        class="oe_stat_button"-->
+<!--                        icon="fa-shopping-cart"-->
+<!--                        invisible="purchase_count == 0">-->
+<!--                    <field name="purchase_count" widget="statinfo" string="Purchases"/>-->
+<!--                </button>-->
+<!--            </xpath>-->
+
+            <field name="amount" position="after">
+                <field name="can_approve" />
+                <field name="is_requester" />
+                <field name="is_pre_budget" />
+            </field>
+            <field name="category_id" position="after">
+                <field name="vendor_id" options="{'no_create': True,'no_open': True}" />
+            </field>
+            <button name="action_cancel" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <!-- Submit Button (Requester Only) -->
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_customize" string="C-Submit" type="object"
+                    invisible = "request_status not in ('new','refused') or is_requester == False"/>
+            </xpath>
+
+            <!-- Checker Button -->
+            <xpath expr="//header" position="inside">
+                <button name="action_checker" string="Checker" type="object"
+                    groups="nas_access_rights.group_hierarchy_procurement"
+                         invisible = "request_status != 'pending'" />
+            </xpath>
+
+            <!-- Acknowledge Button -->
+<!--            <xpath expr="//header" position="inside">-->
+<!--                <button name="action_acknowledge" string="Acknowledge" type="object"-->
+<!--                    groups="nas_access_rights.group_hierarchy_acknowledge"-->
+<!--                    invisible = "request_status != 'checked'" />-->
+<!--            </xpath>-->
+
+            <!-- Approve Button -->
+            <xpath expr="//header" position="inside">
+                <button name="action_approve" string="C-Approve" type="object"
+                        invisible = "can_approve == False or request_status != 'checked'" />
+<!--                 or request_status != 'acknowledged'-->
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_refuse_customize" string="C-Refuse" type="object"
+                        invisible = "can_approve == False" />
+            </xpath>
+
+<!--            <xpath expr="//header" position="inside">-->
+<!--                <button name="action_create_purchase" string="Purchase Order" type="object"-->
+<!--                        invisible="request_status != 'approved'" class="button button-primary" />-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='request_status']" position="replace">
+                <field name="request_status" widget="statusbar" statusbar_visible="new,pending,checked,approved,refused" />
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="approval_category_view_kanban_inherit_remove_review" model="ir.ui.view">
+        <field name="name">approval.category.kanban.remove.to.review</field>
+        <field name="model">approval.category</field>
+        <field name="inherit_id" ref="approvals.approval_category_view_kanban"/>
+        <field name="arch" type="xml">
+
+            <!-- Remove "To Review" button -->
+            <xpath expr="//button[@name='%(approvals.approval_request_action_to_review_category)d']"
+                   position="attributes">
+                    <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <record id="approval_purchase_request_view_form_inherit" model="ir.ui.view">-->
+<!--        <field name="name">approval.purchase.request.view.form.inherit</field>-->
+<!--        <field name="model">approval.request</field>-->
+<!--        <field name="inherit_id" ref="approvals.approval_request_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//button[@name='action_get_attachment_view']" position="after">-->
+<!--                <button name="action_open_purchase_orders" type="object"-->
+<!--                    groups="purchase.group_purchase_user"-->
+<!--                    class="oe_stat_button" icon="fa-credit-card"-->
+<!--                    invisible="purchase_order_count == 0">-->
+<!--                    <field name="purchase_order_count" string="Purchase Orders"-->
+<!--                        groups="purchase.group_purchase_user" widget="statinfo"/>-->
+<!--                </button>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//button[@name='action_confirm']" position="after">-->
+<!--                <button name="action_create_purchase_orders" type="object"-->
+<!--                    groups="purchase.group_purchase_user"-->
+<!--                    string="Create RFQ's" class="btn-primary"-->
+<!--                    data-hotkey="g" invisible="approval_type != 'purchase' or request_status != 'approved' or purchase_order_count &gt; 0"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>

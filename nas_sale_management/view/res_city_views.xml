@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_res_city_form" model="ir.ui.view">
+        <field name="name">res.city.customize.form</field>
+        <field name="model">res.city.customize</field>
+        <field name="arch" type="xml">
+            <form string="City">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="state_id" options="{'no_create': True, 'no_open': True}" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_res_city_seacrh" model="ir.ui.view">
+        <field name="name">res.city.customize</field>
+        <field name="model">res.city.customize</field>
+        <field name="arch" type="xml">
+            <search string="Search City">
+                <field name="name" string="Name"/>
+                <field name="state_id" string="State"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_res_city_list" model="ir.ui.view">
+        <field name="name">res.city.customize.list</field>
+        <field name="model">res.city.customize</field>
+        <field name="arch" type="xml">
+            <list string="City">
+                <field name="name"/>
+                <field name="state_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_res_city_customize" model="ir.actions.act_window">
+        <field name="name">City</field>
+        <field name="res_model">res.city.customize</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_res_city_customize"
+        action="nas_sale_management.action_res_city_customize"
+        name="City" parent="contacts.menu_localisation"
+        sequence="4"/>
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_purchase_order_tree_procurement" model="ir.ui.view">
+        <field name="name">purchase.order.tree.procurement</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="po_type" optional="show"/>
+            </xpath>
+            <field name="state" position="before">
+                <field name="approval_stage" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_procurement" model="ir.ui.view">
+        <field name="name">purchase.order.form.procurement</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Hide Confirm -->
+            <xpath expr="//button[@id='draft_confirm']" position="attributes">
+                <attribute name="invisible">po_type == 'procurement' and approval_stage not in ('approved', 'done')</attribute>
+            </xpath>
+
+<!--            <xpath expr="//button[@id='bid_confirm']" position="attributes">-->
+<!--                <attribute name="invisible">po_type == 'procurement'</attribute>-->
+<!--            </xpath>-->
+
+            <!-- Hide Print RFQ -->
+            <xpath expr="//button[@name='print_quotation']" position="attributes">
+                <attribute name="invisible">po_type == 'procurement'</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_customize"
+                    string="Submit"
+                    type="object" invisible = "po_type!='procurement' or approval_stage!='draft'"/>
+                <button name="action_checker_approve"
+                        string="Check"
+                        type="object" invisible = "po_type!='procurement' or approval_stage!='checker'"
+                        groups="nas_access_rights.group_hierarchy_procurement"
+                        />
+
+                <button name="action_approve_custom" string="Approve" type="object"
+                        invisible = "can_approve == False or approval_stage != 'approver'" />
+
+                <field name="approval_stage"
+                       widget="statusbar"
+                       statusbar_visible="draft,checker,approver,approved,purchase,done,cancel"
+                       invisible = "po_type != 'procurement'" />
+
+            </xpath>
+
+            <field name="state" position="attributes">
+                <attribute name="invisible">po_type == 'procurement'</attribute>
+            </field>
+            <field name="currency_id" position="after">
+                <field name="po_type"/>
+                <field name="is_pre_budget" />
+                <field name="can_approve" invisible="1"/>
+            </field>
+
+            <xpath expr="//notebook/page/field[@name='order_line']/list/field[@name='price_subtotal']" position="after">
+                <field name="is_pre_budget" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_purchase_procurement_only" model="ir.actions.act_window">
+        <field name="name">Procurement Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[
+            (ref('purchase.purchase_order_tree'), 'tree'),
+            (ref('purchase.purchase_order_form'), 'form')
+        ]"/>
+        <field name="domain">[('po_type', '=', 'procurement')]</field>
+        <field name="context">{'default_po_type': 'procurement'}</field>
+    </record>
+
+    <menuitem id="menu_purchase_procurement_custom"
+          name="Procurement Orders"
+          parent="purchase.menu_procurement_management"
+          action="action_purchase_procurement_only"
+          sequence="25"/>
+
+</odoo>

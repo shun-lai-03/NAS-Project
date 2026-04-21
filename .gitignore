@@ -1,0 +1,21 @@
+# Python / Odoo
+*.pyc
+__pycache__/
+*.log
+.env
+*.pot
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Odoo runtime
+filestore/
+sessions/
+
+# Large/ignored DB files (IMPORTANT)
+GeoLite.mmdb/
